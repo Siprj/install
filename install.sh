@@ -91,7 +91,6 @@ function pacman_setp() {
         pipewire-pulse
         lua-language-server
         gvfs-smb
-        luciole
         # thunar
         bind
         tree-sitter
@@ -113,6 +112,12 @@ function pacman_setp() {
         celluloid
         uv
         lazygit
+        greetd
+        noctalia-greeter
+        noctalia
+        umbriel
+        xdg-desktop-portal-umbriel
+        luciole
         )
 
     sudo pacman -Sy --noconfirm
@@ -175,6 +180,7 @@ sudo systemctl daemon-reload
 
 sudo systemctl start systemd-resolved.service
 sudo systemctl enable systemd-resolved.service
+sudo systemctl enable greetd
 
 #systemctl --user enable --now hyprpolkitagent.service
 #systemctl --user enable --now swaync.service
