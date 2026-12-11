@@ -118,6 +118,7 @@ function pacman_setp() {
         umbriel
         xdg-desktop-portal-umbriel
         luciole
+        alacritty
         )
 
     sudo pacman -Sy --noconfirm
