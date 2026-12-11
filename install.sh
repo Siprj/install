@@ -158,6 +158,7 @@ function rust_step () {
 }
 
 function rust_tools_step() {
+    true
     #cargo install wayshot
 }
 
