@@ -169,6 +169,8 @@ function rust_tools_step() {
 
 function system_setup_step() {
 
+sudo sed -i "s/^command.*$/command = \"\/usr\/bin\/noctalia-greeter-session\"/" "/etc/greetd/config.toml"
+
 mkdir -p "${HOME}/.config/"
 link_directory "${PROG_DIR}/config" "${HOME}/.config/"
 link_directory "${PROG_DIR}/dotfiles" "${HOME}/."
