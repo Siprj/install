@@ -11,6 +11,7 @@ declare SKIP_RUST_TOOLS=false
 declare AUDIO_SUSPENSION=false
 declare SKIP_FONTS=false
 declare INSTALL_TUXEDO=false
+declare PRINT_DISPLAY_WARNING=false
 
 
 function make_link() {
@@ -70,7 +71,6 @@ function pacman_setp() {
         sane
         steam
         teamspeak3
-        thefuck
         tree
         unzip
         vlc
@@ -91,38 +91,28 @@ function pacman_setp() {
         pipewire-pulse
         lua-language-server
         gvfs-smb
-        thunar
-        xdg-desktop-portal-gtk
+        luciole
+        # thunar
         bind
         tree-sitter
         tree-sitter-cli
         zsh
-        nwg-look
-        swayosd
-        brightnessctl
-        hyprland
-        hypridle
-        hyprlock
-        hyprpolkitagent
-        wpaperd
         qt5ct
         qt5-wayland
         qt6ct
         qt6-wayland
-        # kvantum
         xarchiver
-        transmission-gtk
-        swaync
         gwenview
         wl-clipboard
         firefox
-        libappindicator
-        nwg-displays
+        # Maybe I don't need the following lib
+        #libappindicator
         man-db
         man-pages
         pacman-contrib
         celluloid
         uv
+        lazygit
         )
 
     sudo pacman -Sy --noconfirm
@@ -131,22 +121,20 @@ function pacman_setp() {
     # Try to enable pacman colors
     sudo sed -i "s/#Color/Color/" "/etc/pacman.conf"
 
-    (pacman -Q network-manager-applet && sudo pacman -Rscu network-manager-applet --noconfirm) || true
+    #(pacman -Q network-manager-applet && sudo pacman -Rscu network-manager-applet --noconfirm) || true
 }
 
 function aur_step () {
     pacman -Q paru || (cd $(mktmp -d); git clone https://aur.archlinux.org/paru.git; cd paru; makepkg -si)
-    pacman -Q ashell || paru -S ashell --noconfirm
     pacman -Q spotify || paru -S spotify --noconfirm
-    pacman -Q lazygit || paru -S lazygit --noconfirm
     pacman -Q dropbox || paru -S dropbox --noconfirm
     pacman -Q sweet-folders-icons-git || paru -S sweet-folders-icons-git --noconfirm
-    pacman -Q catppuccin-sddm-theme-mocha || paru -S catppuccin-sddm-theme-mocha --noconfirm
+    #pacman -Q catppuccin-sddm-theme-mocha || paru -S catppuccin-sddm-theme-mocha --noconfirm
     # pacman -Q papirus-folders-catppuccin-git || paru -S papirus-folders-catppuccin-git --noconfirm
     pacman -Q colloid-catppuccin-gtk-theme-git || paru -S colloid-catppuccin-gtk-theme-git --noconfirm
     pacman -Q catppuccin-cursors-mocha || paru -S catppuccin-cursors-mocha --noconfirm
     # pacman -Q kvantum-theme-catppuccin-git || paru -S kvantum-theme-catppuccin-git --noconfirm
-    pacman -Q vicinae || paru -S vicinae --noconfirm
+    #pacman -Q vicinae || paru -S vicinae --noconfirm
 }
 
 function font_step () {
@@ -170,24 +158,25 @@ function rust_step () {
 }
 
 function rust_tools_step() {
-    cargo install wayshot
+    #cargo install wayshot
 }
 
 function system_setup_step() {
 
+mkdir -p "${HOME}/.config/"
 link_directory "${PROG_DIR}/config" "${HOME}/.config/"
 link_directory "${PROG_DIR}/dotfiles" "${HOME}/."
 
-sudo mkdir -p /etc/sddm.conf.d/
-sudo cp "${PROG_DIR}/sddm.theme" /etc/sddm.conf.d/theme.conf
+#sudo mkdir -p /etc/sddm.conf.d/
+#sudo cp "${PROG_DIR}/sddm.theme" /etc/sddm.conf.d/theme.conf
 
 sudo systemctl daemon-reload
 
 sudo systemctl start systemd-resolved.service
 sudo systemctl enable systemd-resolved.service
 
-systemctl --user enable --now hyprpolkitagent.service
-systemctl --user enable --now swaync.service
+#systemctl --user enable --now hyprpolkitagent.service
+#systemctl --user enable --now swaync.service
 
 sudo usermod --append --groups docker `whoami`
 
@@ -197,8 +186,13 @@ if [[ ! -f "${HOME}/.local/bin/oh-my-posh" ]]; then
     curl -s https://ohmyposh.dev/install.sh | bash -s -- -d ~/.local/bin
 fi
 
-# Set firefox catppuccin flamingo theme
-firefox https://color.firefox.com/?theme=XQAAAAJHBAAAAAAAAABBqYhm849SCicxcUcPX38oKRicm6da8pFtMcajvXaAE3RJ0F_F447xQs-L1kFlGgDKq4IIvWciiy4upusW7OvXIRinrLrwLvjXB37kvhN5ElayHo02fx3o8RrDShIhRpNiQMOdww5V2sCMLAfehhp8u7kT4nh31-_5sD_P8FhlfX9Sdj_brd9hzw5NA_jx4peTGmoiUcikCHxa8Sm8bylvXElo3HHzylyv8f7R7gwkSEe8Mkq_ERB00vhRYSdLVEI7OR2j9y8UtYJhXmmHxXtQ2a2q0wDt9h-Dv7L5NTOL6rXow07mQCwsiafOlEKwLdkeAd2DoxJ1_Pu_amXOiUhOKrOw2DBrS-cIjSXWu9in58J8EBSEno0b4K2apcsY4mww6HdBAXjQjS7PBl1Eoli3qcNvy3o0v-yq9guO7ozjOWAFY-rVMCACPIWLr-pEBHErXolnftBIiOuC_k1brGAscZ579rDSHW_Bf9KewXOw3subWzfX0sPqI5eJLXKKLKfJEuPnm7z6IlEkCi__KG8k0-VIsE0lvbgk_dPXNsl8__ihao0
+
+if [[ -z WAYLAND_DISPLAY ]]; then
+    # Set firefox catppuccin flamingo theme
+    firefox https://color.firefox.com/?theme=XQAAAAJHBAAAAAAAAABBqYhm849SCicxcUcPX38oKRicm6da8pFtMcajvXaAE3RJ0F_F447xQs-L1kFlGgDKq4IIvWciiy4upusW7OvXIRinrLrwLvjXB37kvhN5ElayHo02fx3o8RrDShIhRpNiQMOdww5V2sCMLAfehhp8u7kT4nh31-_5sD_P8FhlfX9Sdj_brd9hzw5NA_jx4peTGmoiUcikCHxa8Sm8bylvXElo3HHzylyv8f7R7gwkSEe8Mkq_ERB00vhRYSdLVEI7OR2j9y8UtYJhXmmHxXtQ2a2q0wDt9h-Dv7L5NTOL6rXow07mQCwsiafOlEKwLdkeAd2DoxJ1_Pu_amXOiUhOKrOw2DBrS-cIjSXWu9in58J8EBSEno0b4K2apcsY4mww6HdBAXjQjS7PBl1Eoli3qcNvy3o0v-yq9guO7ozjOWAFY-rVMCACPIWLr-pEBHErXolnftBIiOuC_k1brGAscZ579rDSHW_Bf9KewXOw3subWzfX0sPqI5eJLXKKLKfJEuPnm7z6IlEkCi__KG8k0-VIsE0lvbgk_dPXNsl8__ihao0
+else
+    PRINT_DISPLAY_WARNING=true
+fi
 
 # Set git behaviour
 git config --global commit.verbose true
@@ -329,4 +323,8 @@ if [[ ${AUDIO_SUSPENSION} == true ]]; then
     fi
     systemctl --user restart pipewire.service
     systemctl --user restart wireplumber.service
+fi
+
+if [[ ${PRINT_DISPLAY_WARNING} == true ]]; then 
+    echo "WARNING: Needs to be run again with active Wayland session to finish the setup"
 fi

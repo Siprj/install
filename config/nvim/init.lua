@@ -454,7 +454,7 @@ local blink_cmp = {
   build = function()
     -- build the fuzzy matcher, wait up to 60 seconds
     -- you can use `gb` in `:Lazy` to rebuild the plugin as needed
-    require('blink.cmp').build():wait(60000)
+    require('blink.cmp').build():pwait()
   end,
 
   ---@module 'blink.cmp'
@@ -486,7 +486,7 @@ local blink_cmp = {
     -- Default list of enabled providers defined so that you can extend it
     -- elsewhere in your config, without redefining it, due to `opts_extend`
     sources = {
-      default = { 'lsp', 'path', 'snippets', 'buffer', "codecompanion" },
+      default = { 'lsp', 'path', 'snippets', 'buffer' },
     },
 
     -- (Default) Rust fuzzy matcher for typo resistance and significantly better performance
